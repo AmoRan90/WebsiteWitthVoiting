@@ -13,8 +13,22 @@ from app.models import Base, User, Poll, Question, Option, Vote
 from app.auth import hash_password, verify_password, create_session, read_session
 from app.renderer import render
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+asyncpg://voting:voting@db:5432/voting")
-engine = create_async_engine(DATABASE_URL, pool_size=10, max_overflow=20, pool_pre_ping=True)
+from app.config import settings, normalize_database_url
+
+DATABASE_URL = normalize_database_url(
+    os.getenv("DATABASE_URL", settings.DATABASE_URL)
+)
+_db_connect_args: dict = {}
+if not any(h in DATABASE_URL for h in ("localhost", "127.0.0.1", "@db:")):
+    _db_connect_args["ssl"] = "require"
+
+engine = create_async_engine(
+    DATABASE_URL,
+    pool_size=10,
+    max_overflow=20,
+    pool_pre_ping=True,
+    connect_args=_db_connect_args,
+)
 AsyncSessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
 
 async def get_db():
@@ -28,6 +42,12 @@ async def lifespan(app: FastAPI):
     yield
 
 app = FastAPI(title="Voting App", lifespan=lifespan)
+
+
+@app.get("/health")
+async def health():
+    return {"status": "ok"}
+
 
 async def load_user(db: AsyncSession, session_token: str | None) -> User | None:
     if not session_token: return None
