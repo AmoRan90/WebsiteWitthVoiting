@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Поиск — Dropbox Lab{% endblock %}
+{% block content %}
+<h1>Поиск</h1>
+<p class="muted">Пункт 4 методички</p>
+
+<div class="card">
+  <form method="get" action="/search">
+    <input type="search" name="q" value="{{ q }}" placeholder="Запрос" required>
+    <label class="muted" style="display:block;margin:0.5rem 0;">
+      <input type="checkbox" name="content" value="1" {% if content_search %}checked{% endif %}>
+      Искать по содержимому (нужен scope <code>files.content.read</code> в приложении Dropbox)
+    </label>
+    <button class="btn" type="submit">Искать</button>
+  </form>
+</div>
+
+{% if q %}
+<div class="card">
+  <h2>Результаты ({{ results|length }})</h2>
+  <table>
+    <thead><tr><th>Имя</th><th>Путь</th></tr></thead>
+    <tbody>
+      {% for r in results %}
+      <tr>
+        <td>{% if r.is_folder %}📁{% else %}📄{% endif %} {{ r.name }}</td>
+        <td><a href="/meta?path={{ r.path | urlquote }}">{{ r.path }}</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="2" class="muted">Ничего не найдено</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

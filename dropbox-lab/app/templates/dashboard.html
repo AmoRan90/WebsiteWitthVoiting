@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Профиль и квота — Dropbox Lab{% endblock %}
+{% block content %}
+<h1>Пользователь и место на диске</h1>
+<p class="muted">Пункты 2a–2b методички</p>
+
+<div class="card">
+  <h2>Профиль</h2>
+  <table>
+    <tr><th>Имя</th><td>{{ info.name }}</td></tr>
+    <tr><th>Email</th><td>{{ info.email }}</td></tr>
+    <tr><th>Account ID</th><td class="muted">{{ info.account_id }}</td></tr>
+    <tr><th>Страна</th><td>{{ info.country }}</td></tr>
+    <tr><th>Locale</th><td>{{ info.locale }}</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Использование хранилища</h2>
+  <p><strong>Занято:</strong> {{ space.used_h }} &nbsp;·&nbsp;
+     <strong>Всего:</strong> {{ space.total_h }} &nbsp;·&nbsp;
+     <strong>Свободно:</strong> {{ space.free_h }}</p>
+  {% set pct = (space.used / space.total * 100) if space.total else 0 %}
+  <div style="height: 10px; background: #2a3544; border-radius: 5px; overflow: hidden;">
+    <div style="width: {{ pct }}%; height: 100%; background: #0061ff;"></div>
+  </div>
+</div>
+
+<a class="btn" href="/browse">Перейти к файлам</a>
+{% endblock %}

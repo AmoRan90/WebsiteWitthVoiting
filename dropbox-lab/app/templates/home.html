@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dropbox Lab — вход</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: "Segoe UI", system-ui, sans-serif; background: #0f1419; color: #e8eef5; }
+    .box { max-width: 440px; padding: 2rem; background: #1a2332; border-radius: 16px; border: 1px solid #2a3544; }
+    h1 { margin-top: 0; font-size: 1.4rem; }
+    p { color: #9aadbc; line-height: 1.6; }
+    .btn { display: inline-block; background: #0061ff; color: #fff; padding: 0.65rem 1.25rem; border-radius: 8px; text-decoration: none; margin-top: 0.5rem; }
+    .flash { padding: 0.75rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.9rem; }
+    .ok { background: #1a3d2e; color: #3dd68c; }
+    .err { background: #3d1a1a; color: #ff6b6b; }
+    ul { padding-left: 1.2rem; color: #9aadbc; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Лабораторная: Dropbox API</h1>
+    {% if msg %}<div class="flash ok">{{ msg }}</div>{% endif %}
+    {% if err %}<div class="flash err">{{ err }}</div>{% endif %}
+    <p>Веб-приложение по методичке: профиль, квота, папки/файлы, метаданные, шаринг, поиск.</p>
+    {% if configured %}
+      <a class="btn" href="/oauth/start">Войти через Dropbox</a>
+    {% else %}
+      <p><strong>Настройте .env</strong> (скопируйте из <code>.env.example</code>): ключи приложения в
+        <a href="https://www.dropbox.com/developers/apps" target="_blank" rel="noopener">Dropbox App Console</a>.</p>
+      <ul>
+        <li>Тип: <em>Scoped access</em> → Full Dropbox или App folder</li>
+        <li>Redirect URI: <code>http://127.0.0.1:8080/oauth/callback</code></li>
+        <li>Permissions: files.metadata.read/write, files.content.read/write, sharing.read/write, account_info.read</li>
+      </ul>
+    {% endif %}
+  </div>
+</body>
+</html>

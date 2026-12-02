@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    container_name: dropbox-lab
+    ports:
+      - "18092:8000"
+    env_file:
+      - .env
+    restart: unless-stopped

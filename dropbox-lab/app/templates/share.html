@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Шаринг — Dropbox Lab{% endblock %}
+{% block content %}
+<h1>Общие ссылки</h1>
+<p class="muted">Пункт 3 методички</p>
+
+<div class="card">
+  <h2>Создать ссылку на файл или папку</h2>
+  <form method="post" action="/share/create">
+    <input type="text" name="path" placeholder="/путь/к/файлу.pdf" required>
+    <button class="btn" type="submit">Получить ссылку</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Список расшаренных ресурсов</h2>
+  <table>
+    <thead><tr><th>Имя</th><th>Путь</th><th>URL</th></tr></thead>
+    <tbody>
+      {% for link in links %}
+      <tr>
+        <td>{{ link.name or "—" }}</td>
+        <td class="muted">{{ link.path }}</td>
+        <td><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.url }}</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="3" class="muted">Нет ссылок или список пуст</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

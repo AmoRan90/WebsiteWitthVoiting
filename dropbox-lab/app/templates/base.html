@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dropbox Lab{% endblock %}</title>
+  <style>
+    :root { --bg: #0f1419; --card: #1a2332; --text: #e8eef5; --muted: #9aadbc; --accent: #0061ff; --ok: #3dd68c; --err: #ff6b6b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    a { color: #6eb4ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header { background: var(--card); padding: 1rem 1.5rem; border-bottom: 1px solid #2a3544; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+    header nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+    main { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+    .card { background: var(--card); border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; border: 1px solid #2a3544; }
+    .btn { display: inline-block; background: var(--accent); color: #fff !important; padding: 0.5rem 1rem; border-radius: 8px; border: none; cursor: pointer; font-size: 0.95rem; text-decoration: none !important; }
+    .btn:hover { filter: brightness(1.1); }
+    .btn-secondary { background: #3d4f63; }
+    .flash { padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; }
+    .flash.ok { background: #1a3d2e; color: var(--ok); }
+    .flash.err { background: #3d1a1a; color: var(--err); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.5rem 0.4rem; border-bottom: 1px solid #2a3544; }
+    th { color: var(--muted); font-weight: 600; }
+    input[type=text], input[type=search] { width: 100%; max-width: 400px; padding: 0.5rem; border-radius: 6px; border: 1px solid #3d4f63; background: #0f1419; color: var(--text); }
+    form.inline { display: inline; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    h1 { font-size: 1.5rem; margin-top: 0; }
+    h2 { font-size: 1.15rem; margin-top: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Dropbox Lab</strong>
+    <nav>
+      <a href="/dashboard">Профиль и диск</a>
+      <a href="/browse">Файлы</a>
+      <a href="/share">Шаринг</a>
+      <a href="/search">Поиск</a>
+      <a href="/logout">Выход</a>
+    </nav>
+  </header>
+  <main>
+    {% if msg %}<div class="flash ok">{{ msg }}</div>{% endif %}
+    {% if err %}<div class="flash err">{{ err }}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

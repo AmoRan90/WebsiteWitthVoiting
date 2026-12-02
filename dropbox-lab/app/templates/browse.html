@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Файлы — Dropbox Lab{% endblock %}
+{% block content %}
+<h1>Папки и файлы</h1>
+<p class="muted">Путь: <strong>{{ path }}</strong>
+  {% if parent %} · <a href="/browse?path={{ parent }}">↑ Вверх</a>{% endif %}
+  {% if path != "/" %} · <a href="/browse">Корень</a>{% endif %}
+</p>
+
+<div class="card">
+  <h2>Создать папку</h2>
+  <form method="post" action="/folders/create">
+    <input type="hidden" name="parent" value="{{ path if path != '/' else '' }}">
+    <input type="text" name="name" placeholder="Имя папки" required>
+    <button class="btn" type="submit">Создать</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Загрузить файл</h2>
+  <form method="post" action="/upload" enctype="multipart/form-data">
+    <input type="hidden" name="parent" value="{{ path if path != '/' else '' }}">
+    <input type="file" name="file" required>
+    <label class="muted"><input type="checkbox" name="overwrite" value="1" checked> Заменить, если имя занято</label>
+    <button class="btn" type="submit">Загрузить</button>
+  </form>
+</div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr><th>Имя</th><th>Размер</th><th>Действия</th></tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>
+          {% if item.is_folder %}
+            📁 <a href="/browse?path={{ item.path }}">{{ item.name }}</a>
+          {% else %}
+            📄 {{ item.name }}
+          {% endif %}
+        </td>
+        <td class="muted">{% if item.size is not none %}{{ item.size }} B{% else %}—{% endif %}</td>
+        <td>
+          <a href="/meta?path={{ item.path | urlquote }}">Свойства</a>
+          {% if not item.is_folder %}
+            · <a href="/download?path={{ item.path | urlquote }}">Скачать</a>
+          {% endif %}
+          <form class="inline" method="post" action="/delete" onsubmit="return confirm('Удалить?');">
+            <input type="hidden" name="path" value="{{ item.path }}">
+            <input type="hidden" name="back" value="/browse?path={{ path | urlquote }}">
+            <button type="submit" class="btn btn-secondary" style="padding:0.2rem 0.5rem;font-size:0.8rem;">Удалить</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="3" class="muted">Пусто</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Переместить / копировать</h2>
+  <p class="muted">Укажите полные пути Dropbox, например <code>/from.txt</code> → <code>/backup/from.txt</code></p>
+  <form method="post" action="/move" style="margin-bottom:1rem;">
+    <input type="text" name="from_path" placeholder="Откуда" required>
+    <input type="text" name="to_path" placeholder="Куда" required>
+    <input type="hidden" name="back" value="/browse?path={{ path | urlquote }}">
+    <button class="btn" type="submit">Переместить</button>
+  </form>
+  <form method="post" action="/copy">
+    <input type="text" name="from_path" placeholder="Откуда" required>
+    <input type="text" name="to_path" placeholder="Куда (копия)" required>
+    <input type="hidden" name="back" value="/browse?path={{ path | urlquote }}">
+    <button class="btn btn-secondary" type="submit">Копировать</button>
+  </form>
+</div>
+{% endblock %}

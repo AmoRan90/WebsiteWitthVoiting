@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Метаданные — Dropbox Lab{% endblock %}
+{% block content %}
+<h1>Свойства объекта</h1>
+<p class="muted">Пункт 2e методички</p>
+<div class="card">
+  <table>
+    <tr><th>Имя</th><td>{{ info.name }}</td></tr>
+    <tr><th>Путь</th><td>{{ info.path }}</td></tr>
+    <tr><th>ID</th><td class="muted">{{ info.id }}</td></tr>
+    <tr><th>Тип</th><td>{% if info.is_folder %}Папка{% else %}Файл{% endif %}</td></tr>
+    {% if info.size is defined %}
+    <tr><th>Размер</th><td>{{ info.size_h }} ({{ info.size }} байт)</td></tr>
+    <tr><th>Изменён</th><td>{{ info.modified }}</td></tr>
+    <tr><th>Content hash</th><td class="muted" style="word-break:break-all;">{{ info.content_hash }}</td></tr>
+    {% endif %}
+  </table>
+</div>
+<a class="btn btn-secondary" href="javascript:history.back()">Назад</a>
+{% endblock %}
